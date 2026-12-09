@@ -6,37 +6,42 @@ const {User} = require("../Models/user.Schema")
 
 router.post("/create", async(req, res)=>{
     try {
-         const {name, userName, emailId, password} = req.body;
-         const data = await User.create({
-            name,
-            userName,
+        const {name, userName, emailId, password} = req.body;
+
+        const data = await User.create({
+            name, 
+            userName, 
             emailId,
             password
-         });
-        
-         res.status(201).json({  
-            message:"User created successfully",
-            data,
+        });
+
+        res.status(201).json({
+            msg:"User created successfully",
+            data
         })
-    } catch (error) {
-        res.status(400).json({message:error.message})
     }
-   
+    catch (error) {
+        res.status(400).json({
+            msg:error.message
+        })    
+    }
 });
+
 
 router.get("/fetch", async(req, res)=>{
     try {
-    const users = await User.find();
-        res.status(200).json({
-            users
-        })
+     const data = await User.find();
+     res.status(200).json({
+        data
+     })
         
     } catch (error) {
         res.status(500).json({
-            message:error.message
-        })
+            msg:error.message
+        })    
     }
-})
+});
+
 
 module.exports = {
     userRouter:router
