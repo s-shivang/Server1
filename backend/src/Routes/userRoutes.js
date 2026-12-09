@@ -60,7 +60,7 @@ router.get("/fetch/:id", async(req, res)=>{
 });
 
 
-router.get("/fetch", async(req, res)=>{
+router.get("/", async(req, res)=>{
     try {
         const {name, userName, emailId} = req.query;
          
