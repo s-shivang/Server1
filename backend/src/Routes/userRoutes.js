@@ -43,6 +43,22 @@ router.get("/fetch", async(req, res)=>{
 });
 
 
+router.get("/fetch/:id", async(req, res)=>{
+    try {
+        const {id} = req.params;
+        const userData = await User.findById(id);
+        res.status(200).json({
+            userData
+        })    
+    } 
+    catch (error) {
+        res.status(500).json({
+            msg:error.message
+        })    
+    }    
+
+})
+
 module.exports = {
     userRouter:router
 }
