@@ -29,7 +29,7 @@
                   "",
                   "pm.test(\"Response contains created user data\", function () {",
                   "    const jsonData = pm.response.json();",
-                  "    pm.expect(jsonData).to.have.property(\"message\", \"User created successfully\");",
+                  "    pm.expect(jsonData).to.have.property(\"msg\", \"User created successfully\");",
                   "    pm.expect(jsonData).to.have.property(\"data\");",
                   "    pm.expect(jsonData.data).to.have.property(\"_id\");",
                   "});"
@@ -82,10 +82,10 @@
                   "    pm.response.to.have.status(200);",
                   "});",
                   "",
-                  "pm.test(\"Response contains users array\", function () {",
+                  "pm.test(\"Response contains data array\", function () {",
                   "    const jsonData = pm.response.json();",
-                  "    pm.expect(jsonData).to.have.property(\"users\");",
-                  "    pm.expect(jsonData.users).to.be.an(\"array\");",
+                  "    pm.expect(jsonData).to.have.property(\"data\");",
+                  "    pm.expect(jsonData.data).to.be.an(\"array\");",
                   "});"
                 ],
                 "type": "text/javascript"
