@@ -57,7 +57,25 @@ router.get("/fetch/:id", async(req, res)=>{
         })    
     }    
 
-})
+});
+
+
+router.get("/fetch", async(req, res)=>{
+    try {
+        const {name, userName, emailId} = req.query;
+         
+        const userData = await User.find(req.query);
+
+        res.status(200).json({
+            userData
+        })
+    } catch (error) {
+        res.status(500).json({
+            msg:error.message
+        })
+        
+    }
+});
 
 module.exports = {
     userRouter:router
